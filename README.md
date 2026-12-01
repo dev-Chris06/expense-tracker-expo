@@ -1,11 +1,13 @@
 # Dépenses Perso (Expo / React Native)
 
 Application mobile de suivi de dépenses personnelles, 100 % hors ligne
-(SQLite local), écrite avec React Native / Expo. Les montants sont pour
-l'instant en FCFA ; le choix de la devise est prévu.
+(SQLite local), écrite avec React Native / Expo. La devise se choisit dans
+les réglages : celle du téléphone est proposée au premier lancement.
 
-Née d'un comparatif Expo vs Flutter : la version Flutter (dépôt
-`expense-tracker-flutter`) n'est plus développée.
+Le choix d'Expo / React Native a été retenu après un comparatif avec Flutter ;
+la piste Flutter a été abandonnée.
+
+**Fiche du projet :** [dev-chris06.github.io/projets/expense-tracker.html](https://dev-chris06.github.io/projets/expense-tracker.html) · **APK :** [dernière version](https://github.com/dev-Chris06/expense-tracker-expo/releases/latest)
 
 ## Fonctionnalités
 
