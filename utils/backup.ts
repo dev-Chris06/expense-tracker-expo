@@ -57,7 +57,7 @@ export interface Backup {
 
 type Result = { error: string } | { error: null; value: Backup };
 
-const isInt = (v: unknown): v is number => typeof v === "number" && Number.isInteger(v);
+const isInt = (v: unknown): v is number => typeof v === "number" && Number.isSafeInteger(v);
 const isPositiveInt = (v: unknown): v is number => isInt(v) && v > 0;
 const isText = (v: unknown): v is string => typeof v === "string";
 const isNullableText = (v: unknown): v is string | null => v === null || isText(v);
@@ -108,7 +108,12 @@ function recurrence(v: unknown): v is BackupRecurrence {
 }
 
 function setting(v: unknown): v is BackupSetting {
-  return isRecord(v) && isText(v.cle) && isText(v.valeur);
+  return (
+    isRecord(v) &&
+    isText(v.cle) &&
+    isText(v.valeur) &&
+    (v.cle !== "budget_mensuel" || (/^[1-9]\d*$/.test(v.valeur) && isPositiveInt(Number(v.valeur))))
+  );
 }
 
 /** Vérifie le contenu d'un fichier de sauvegarde. */
@@ -126,7 +131,7 @@ export function parseBackup(text: string): Result {
     return { error: "Cette sauvegarde vient d'une version plus récente de l'app. Mets l'app à jour puis réessaie." };
   }
   const { categories, transactions, recurrences, settings, creeLe } = data;
-  const damaged = { error: "Cette sauvegarde est abîmée : rien n'a été modifié." };
+  const damaged = { error: "Cette sauvegarde est abîmée ou contient des nombres trop grands : rien n'a été modifié." };
   if (
     !isText(creeLe) ||
     !Array.isArray(categories) ||

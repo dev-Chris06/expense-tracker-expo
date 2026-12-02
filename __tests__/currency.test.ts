@@ -223,6 +223,21 @@ describe("backup validation", () => {
     ["another app", withChange((b) => ((b as { app: string }).app = "autre"))],
     ["negative amount", withChange((b) => (b.transactions[0].montant = -5))],
     ["decimal amount", withChange((b) => (b.transactions[0].montant = 1.5))],
+    ["unsafe transaction amount", withChange((backup) => (backup.transactions[0].montant = Number.MAX_SAFE_INTEGER + 1))],
+    ["unsafe recurrence amount", withChange((backup) => (backup.recurrences[0].montant = Number.MAX_SAFE_INTEGER + 1))],
+    ["unsafe category budget", withChange((backup) => ((backup.categories[0] as { budget: number | null }).budget = Number.MAX_SAFE_INTEGER + 1))],
+    ["unsafe monthly budget", withChange((backup) => backup.settings.push({ cle: "budget_mensuel", valeur: "9007199254740993" }))],
+    ["rounded decimal monthly budget", withChange((backup) => backup.settings.push({ cle: "budget_mensuel", valeur: "9007199254740990.6" }))],
+    ["infinite monthly budget", withChange((backup) => backup.settings.push({ cle: "budget_mensuel", valeur: "Infinity" }))],
+    ["negative monthly budget", withChange((backup) => backup.settings.push({ cle: "budget_mensuel", valeur: "-1" }))],
+    ["unsafe transaction id", withChange((backup) => (backup.transactions[0].id = Number.MAX_SAFE_INTEGER + 1))],
+    ["unsafe recurrence id", withChange((backup) => (backup.recurrences[0].id = Number.MAX_SAFE_INTEGER + 1))],
+    ["unsafe category id", withChange((backup) => {
+      backup.categories[0].id = Number.MAX_SAFE_INTEGER + 1;
+      backup.transactions[0].categorie_id = backup.categories[0].id;
+      backup.recurrences[0].categorie_id = backup.categories[0].id;
+    })],
+    ["unsafe category position", withChange((backup) => (backup.categories[0].position = Number.MAX_SAFE_INTEGER + 1))],
     ["invalid date", withChange((b) => (b.transactions[0].date = "2026-02-31"))],
     ["unknown category", withChange((b) => (b.transactions[0].categorie_id = 7))],
     ["duplicate id", withChange((b) => b.transactions.push({ ...b.transactions[0] }))],
@@ -230,6 +245,19 @@ describe("backup validation", () => {
     ["missing list", withChange((b) => delete (b as Partial<typeof valid>).settings)],
   ])("rejects %s", (_, text) => {
     expect(parseBackup(text).error).not.toBeNull();
+  });
+
+  it("accepts the largest safe integer amount", () => {
+    const text = withChange((backup) => (backup.transactions[0].montant = Number.MAX_SAFE_INTEGER));
+    expect(parseBackup(text).error).toBeNull();
+  });
+
+  it("accepts a valid monthly budget and preserves unrelated settings", () => {
+    const text = withChange((backup) => backup.settings.push(
+      { cle: "budget_mensuel", valeur: "25000" },
+      { cle: "future_setting", valeur: "free text" },
+    ));
+    expect(parseBackup(text).error).toBeNull();
   });
 
   it("asks to update the app for a newer format", () => {

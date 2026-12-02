@@ -117,6 +117,18 @@ describe("applyDueRecurrences", () => {
 });
 
 describe("backup round trip", () => {
+  it("rejects an unsafe amount before restoring and leaves current data untouched", () => {
+    const now = new Date("2026-12-02T12:00:00Z");
+    const previous = readBackup(now);
+    const incoming = readBackup(now);
+    incoming.transactions[0].montant = Number.MAX_SAFE_INTEGER + 1;
+
+    const parsed = parseBackup(JSON.stringify(incoming));
+
+    expect(parsed.error).not.toBeNull();
+    expect(readBackup(now)).toEqual(previous);
+  });
+
   it("restores exactly what was saved, replacing current data", () => {
     setMonthlyBudget(20000);
     mockDb.exec("INSERT INTO categories (nom, type, couleur, icone) VALUES ('Parents', 'revenu', '#000000', 'home-outline')");
