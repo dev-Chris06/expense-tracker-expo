@@ -96,6 +96,12 @@ __tests__/    tests unitaires + migrations, devise, récurrences et
 
 ## Développement
 
+Les remplacements ciblés (`overrides`) de `glob` et `minimatch` dans
+`package.json` imposent des versions corrigées aux dépendances indirectes
+concernées. Les anciennes branches d'API non visées par ces alertes sont
+conservées. Les tests de CI et la construction des APK exécutent
+`npm audit --audit-level=moderate` pour signaler de nouvelles vulnérabilités.
+
 ```bash
 npm install
 npm start          # serveur de dev (Expo Go doit être en SDK 58)
