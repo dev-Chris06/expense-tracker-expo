@@ -4,6 +4,17 @@ Chaque section est reprise telle quelle comme description de la release
 GitHub correspondante (voir `.github/workflows/build-apk.yml`). Toutes les
 versions restent téléchargeables sur la page Releases du dépôt.
 
+## 1.7.0 — 02/12/2026
+
+- **Nouvelle barre de navigation « verre discret »** : forme arrondie,
+  fond légèrement translucide, bord lumineux et ombre douce.
+- Le bouton **＋** est intégré à la barre ; l'onglet actif est mis en
+  évidence. Les thèmes clair et sombre ont chacun leurs couleurs adaptées.
+- Un espace reste réservé sous le contenu pour que la barre ne masque
+  pas les opérations ; les marges respectent la zone de navigation du téléphone.
+- Mise à jour vers **Expo 58.1.0** et alignement des modules compatibles.
+  Les dépendances corrigibles sans changement incompatible ont été actualisées.
+
 ## 1.6.0 — 24/11/2026
 
 - **Accueil au premier lancement**, en 3 écrans courts (« Passer » toujours

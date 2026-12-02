@@ -40,7 +40,7 @@ export default function TabBar({ state, emitter, navigateToTab, insets }: Bottom
       <Pressable
         key={route.key}
         onPress={onPress}
-        style={styles.tab}
+        style={({ pressed }) => [styles.tab, focused && styles.tabActive, pressed && styles.pressed]}
         accessibilityRole="tab"
         accessibilityState={{ selected: focused }}
         accessibilityLabel={config.label}
@@ -60,52 +60,79 @@ export default function TabBar({ state, emitter, navigateToTab, insets }: Bottom
   };
 
   return (
-    <View style={[styles.bar, { paddingBottom: Math.max(insets.bottom, 6) }]} accessibilityRole="tablist">
-      {tab(0)}
-      {tab(1)}
-      <View style={styles.tab}>
+    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      <View style={styles.bar} accessibilityRole="tablist">
+        {tab(0)}
+        {tab(1)}
         <Pressable
           onPress={() => router.push("/add")}
-          style={({ pressed }) => [styles.fab, pressed && styles.fabPressed]}
+          style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
           accessibilityRole="button"
           accessibilityLabel="Ajouter une opération"
         >
-          <Ionicons name="add" size={30} color={colors.onPrimary} />
+          <Ionicons name="add" size={28} color={colors.onPrimary} />
         </Pressable>
+        {tab(2)}
+        {tab(3)}
       </View>
-      {tab(2)}
-      {tab(3)}
     </View>
   );
 }
 
-const createStyles = (c: Palette) =>
+const createStyles = (palette: Palette) =>
   StyleSheet.create({
+    container: {
+      backgroundColor: palette.background,
+      paddingHorizontal: 12,
+      paddingTop: 8,
+    },
     bar: {
       flexDirection: "row",
-      backgroundColor: c.surface,
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: c.border,
-      paddingTop: 6,
-    },
-    tab: { flex: 1, alignItems: "center", justifyContent: "center", gap: 2, minHeight: 52 },
-    label: { fontSize: 11, fontWeight: "600" },
-    labelActive: { fontWeight: "700" },
-    fab: {
-      width: 58,
-      height: 58,
-      borderRadius: 29,
-      marginTop: -26,
-      backgroundColor: c.primary,
       alignItems: "center",
-      justifyContent: "center",
-      borderWidth: 4,
-      borderColor: c.background,
-      elevation: 6,
-      shadowColor: c.primary,
-      shadowOpacity: 0.35,
-      shadowRadius: 8,
+      alignSelf: "center",
+      width: "100%",
+      maxWidth: 520,
+      padding: 6,
+      borderRadius: 25,
+      backgroundColor: palette.navigationSurface,
+      borderWidth: 1,
+      borderColor: palette.navigationBorder,
+      borderTopColor: palette.navigationHighlight,
+      elevation: 5,
+      shadowColor: palette.navigationShadow,
+      shadowOpacity: 0.14,
+      shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
     },
-    fabPressed: { opacity: 0.85 },
+    tab: {
+      flex: 1,
+      minWidth: 0,
+      minHeight: 54,
+      alignItems: "center",
+      justifyContent: "center",
+      gap: 4,
+      borderRadius: 17,
+      paddingHorizontal: 2,
+      paddingVertical: 5,
+    },
+    tabActive: { backgroundColor: palette.navigationSelected },
+    label: { fontSize: 11, fontWeight: "600", maxWidth: "100%" },
+    labelActive: { fontWeight: "700" },
+    addButton: {
+      width: 48,
+      height: 48,
+      marginHorizontal: 6,
+      borderRadius: 17,
+      backgroundColor: palette.primary,
+      alignItems: "center",
+      justifyContent: "center",
+      borderTopWidth: 1,
+      borderTopColor: palette.navigationHighlight,
+      elevation: 2,
+      shadowColor: palette.navigationShadow,
+      shadowOpacity: 0.16,
+      shadowRadius: 4,
+      shadowOffset: { width: 0, height: 2 },
+    },
+    pressed: { opacity: 0.78 },
   });

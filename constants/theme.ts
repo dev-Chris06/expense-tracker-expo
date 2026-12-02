@@ -28,6 +28,11 @@ export interface Palette {
   surfaceMuted: string;
   /** Séparateur entre lignes d'une carte */
   divider: string;
+  navigationSurface: string;
+  navigationBorder: string;
+  navigationHighlight: string;
+  navigationSelected: string;
+  navigationShadow: string;
 }
 
 export const lightColors: Palette = {
@@ -48,6 +53,11 @@ export const lightColors: Palette = {
   barTrack: "#EAECF0",
   surfaceMuted: "#F2F4F7",
   divider: "#F2F4F7",
+  navigationSurface: "#FFFFFFED",
+  navigationBorder: "#D8E2F0",
+  navigationHighlight: "#FFFFFF",
+  navigationSelected: "#175CD314",
+  navigationShadow: "#203958",
 };
 
 export const darkColors: Palette = {
@@ -68,6 +78,11 @@ export const darkColors: Palette = {
   barTrack: "#2E3A4F",
   surfaceMuted: "#1F2B40",
   divider: "#223047",
+  navigationSurface: "#162032F2",
+  navigationBorder: "#34435A",
+  navigationHighlight: "#576B86",
+  navigationSelected: "#2E90FA24",
+  navigationShadow: "#000000",
 };
 
 export function useColors(): Palette {
