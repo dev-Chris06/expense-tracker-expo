@@ -1,182 +1,225 @@
-# Dépenses Perso (Expo / React Native)
+# Dépenses Perso
 
-Application mobile de suivi de dépenses personnelles, 100 % hors ligne
-(SQLite local), écrite avec React Native / Expo. La devise se choisit dans
-les réglages : celle du téléphone est proposée au premier lancement.
+Application Android pour noter ses dépenses et revenus, suivre un budget et
+comprendre où part son argent. La gestion du budget fonctionne hors ligne,
+avec une base SQLite sur le téléphone, sans compte à créer.
 
-Le choix d'Expo / React Native a été retenu après un comparatif avec Flutter ;
-la piste Flutter a été abandonnée.
+[Télécharger l'APK](https://github.com/dev-Chris06/expense-tracker-expo/releases/latest) ·
+[Fiche du projet](https://dev-chris06.github.io/projets/expense-tracker.html) ·
+[Tests et CI](https://github.com/dev-Chris06/expense-tracker-expo/actions/workflows/tests.yml) ·
+[Historique des versions](CHANGELOG.md)
 
-**Fiche du projet :** [dev-chris06.github.io/projets/expense-tracker.html](https://dev-chris06.github.io/projets/expense-tracker.html) · **APK :** [dernière version](https://github.com/dev-Chris06/expense-tracker-expo/releases/latest)
+Projet personnel développé avec Expo, React Native et TypeScript. Après un
+comparatif avec Flutter, le développement s'est concentré sur cette version Expo.
+
+Ce README suit la branche `main`. Pour retrouver le code et les changements
+d'un APK publié, consulter son tag et sa description dans les Releases.
+
+## Installer et essayer
+
+1. Depuis un téléphone Android, ouvrir la [dernière release](https://github.com/dev-Chris06/expense-tracker-expo/releases/latest).
+2. Télécharger `depenses-expo-<version>.apk`, autoriser l'installation depuis
+   le navigateur si Android le demande, puis ouvrir le fichier.
+3. Au premier lancement, vérifier la devise proposée et choisir si un rappel
+   du soir est souhaité. Une sauvegarde existante peut aussi être restaurée.
+4. Toucher **＋** pour saisir une opération : montant, catégorie, date et note
+   facultative. Consulter ensuite le solde, les budgets et les statistiques.
+
+Pour une mise à jour, installer le nouvel APK par-dessus l'ancien. Les builds
+publiés utilisent la même clé de signature ; les données locales sont conservées.
+La recherche de mise à jour dans l'application contacte GitHub et ouvre le
+téléchargement dans le navigateur.
 
 ## Fonctionnalités
 
-- **Navigation par onglets** : Accueil, Opérations, Stats, Réglages, et un
-  bouton ＋ central toujours visible pour ajouter une opération.
-- **Accueil** : solde du mois (revenus − dépenses), suivi des budgets
-  (bouton « Définir mon budget du mois » s'il n'y en a pas), 5 dernières
-  opérations.
-- **Devise au choix** : toutes les devises en usage dans le monde (154),
-  recherche par pays ou par nom (« Bénin » → franc CFA) ; au premier
-  lancement, celle du pays réglé dans le téléphone (une devise pour toute
-  l'app). Les montants sont stockés en
-  entiers dans la plus petite unité de la devise ; changer de devise garde
-  les chiffres tapés (pas de taux de change).
-- **Saisie rapide** : pavé numérique intégré (touche « 000 », ou « , » pour
-  les devises à centimes ; appui long sur ⌫ pour tout effacer), catégories
-  les plus utilisées en premier, date « aujourd'hui » par défaut, note
-  facultative (280 car.), interrupteur « Répéter chaque mois ». La case « ＋ Nouvelle »
-  crée une catégorie et la sélectionne aussitôt. Le même écran sert à
-  modifier ou supprimer une opération.
-- **Opérations récurrentes** : loyer, forfait, salaire… ajoutés tout seuls
-  à leur jour chaque mois (le 31 devient le 30 ou le 28 des mois courts),
-  avec rattrapage des mois manqués ; pause, reprise, suppression.
-- **Rappel du soir** (notification locale, sans serveur) : « Tu as fait le
-  point de ta journée ? » à l'heure choisie (20 h par défaut), sauf si une
-  opération a déjà été notée ce jour-là ; le toucher ouvre la saisie. Les 7
-  prochains soirs sont programmés d'avance.
-- **Mes données** : sauvegarde automatique hebdomadaire dans un dossier
-  choisi (les 5 dernières sont gardées), envoi d'une sauvegarde où l'on veut
-  (Drive, WhatsApp…) avec rappel tous les 30 jours, restauration après
-  vérification complète du fichier (tout ou rien), export CSV pour Excel /
-  Google Sheets (« Exporter vers Excel » : « ; », virgule décimale, dépenses
-  en négatif). Les réglages
-  préfixés `appareil_` (dossier de sauvegarde…) restent propres au téléphone.
-- **Catégories personnalisables** : création, renommage, icône vectorielle,
-  couleur, masquage (les opérations passées sont conservées).
-- **Budgets** : budget global du mois (écran dédié avec pavé numérique et
-  montants suggérés d'après les 3 derniers mois) et budget par catégorie ; barres
-  orange à 80 %, rouges à 100 %, alerte quand une dépense franchit un seuil.
-- **Opérations** : groupées par jour avec le total du jour, navigation par
-  mois, recherche dans tous les mois (sans accents ni casse), filtres
-  dépenses / revenus puis par catégorie, bouton « Trier » (date récentes ou
-  anciennes d'abord, montant le plus gros d'abord),
-  appui long pour supprimer.
-- **Statistiques** : dépenses, revenus et solde d'un mois (‹ ›), moyenne
-  par jour, évolution par rapport au mois précédent, répartition par
-  catégorie, graphique des 6 derniers mois.
-- **Réglages** : thème (comme le téléphone, clair, sombre), budget du mois,
-  devise, opérations récurrentes, catégories, sauvegarde / restauration /
-  export CSV, version et recherche de mise à jour.
-- **Icône** : portefeuille marqué d'un « F » (sources SVG et commande de
-  génération dans `assets/icon/`).
-- **Mises à jour** : l'accueil signale une nouvelle version publiée ;
-  l'APK s'ouvre dans le navigateur.
+| Fonction | Comportement |
+|---|---|
+| Dépenses et revenus | Ajout, modification et suppression ; pavé numérique, date et note facultative de 280 caractères. |
+| Navigation | Accueil, Opérations, Stats et Réglages ; barre arrondie légèrement translucide avec bouton ＋ intégré, thèmes clair et sombre. |
+| Catégories | Création, renommage, choix d'icône et de couleur, budget facultatif et masquage sans supprimer les opérations passées. |
+| Budgets | Budget mensuel global et par catégorie, suggestions basées sur les trois derniers mois, seuils visuels à 80 % et 100 %. |
+| Recherche | Recherche dans tous les mois, sans distinction de casse ou d'accents ; filtres et tri par date ou montant. |
+| Statistiques | Dépenses, revenus, solde, moyenne quotidienne, comparaison avec le mois précédent et graphique sur six mois. |
+| Devises | 154 devises proposées, recherchables par pays, nom ou code ; une devise commune à toute l'application. |
+| Récurrences | Opérations mensuelles, pause et reprise ; rattrapage des échéances à l'ouverture ou au retour dans l'application. |
+| Rappels | Notification locale à l'heure choisie, 20 h par défaut ; sept prochains rappels programmés, en tenant compte des opérations déjà saisies aujourd'hui. |
+| Sauvegardes et export | Sauvegarde JSON, restauration transactionnelle, partage choisi par l'utilisateur et export CSV pour les tableurs. |
 
-L'app ne lit aucun compte (Mobile Money, banque) : elle ne connaît que ce
-que l'utilisateur saisit.
+Le premier lancement propose un parcours d'accueil. Une sauvegarde automatique
+peut être activée dans un dossier choisi : elle est effectuée à l'ouverture ou
+au retour dans l'application si sept jours se sont écoulés ; les cinq dernières
+sauvegardes sont conservées. Un rappel propose aussi d'en partager une copie
+hors du téléphone après 30 jours sans démarche de partage.
 
-L'export CSV est destiné à une consultation dans un tableur. Les catégories
-et notes pouvant être interprétées comme des formules sont préfixées par
-une tabulation dans une cellule entre guillemets ; les montants restent
-numériques. Ce préfixe fait partie du fichier : un traitement automatique
-du CSV doit en tenir compte. Le comportement peut varier selon le tableur
-et après réenregistrement du fichier ; voir les
-[limites des protections CSV décrites par OWASP](https://owasp.org/www-community/attacks/CSV_Injection).
+## Données et limites
 
-## Stack
+- Les opérations sont saisies manuellement. L'application ne se connecte pas
+  aux comptes bancaires ou Mobile Money et ne synchronise pas le budget avec un serveur.
+- La recherche et le téléchargement des mises à jour nécessitent Internet.
+  Le partage d'une sauvegarde passe par l'application choisie sur le téléphone.
+- **Les sauvegardes JSON et les exports CSV ne sont pas chiffrés.** Ils peuvent
+  contenir les montants, catégories et notes ; leur accès dépend du dossier ou
+  du service utilisé pour les conserver.
+- Une restauration remplace les opérations, catégories, récurrences et réglages
+  communs. Les réglages propres à l'appareil, comme le dossier de sauvegarde,
+  sont conservés. Les valeurs invalides sont refusées et les écritures sont
+  effectuées dans une transaction.
+- **Changer de devise n'applique aucun taux de change.** Le passage à une devise
+  ayant moins de décimales arrondit les montants, avec un minimum d'une unité
+  de stockage : par exemple, 12,50 € peuvent devenir 13 F.
+- Les rappels dépendent des autorisations et du fonctionnement des notifications
+  sur le téléphone. Leur programmation est renouvelée lors de l'utilisation de l'app.
+- Android est la plateforme distribuée en APK. Les configurations iOS et web
+  présentes dans le dépôt restent à valider.
 
-Expo SDK 58 · React Native 0.88 · expo-router · expo-sqlite · expo-file-system · expo-sharing · expo-document-picker · expo-notifications · expo-localization · @expo/vector-icons (Ionicons) · TypeScript strict · Jest
+### Format CSV
 
-```
-app/          écrans (routing par fichiers) : (tabs)/ = onglets index, list,
-              stats, settings ; add, edit/[id], budget, categories,
-              category/[id], currency, recurring, reminder, auto-backup
-components/   TabBar, QuickEntry (saisie), TransactionRow, CategoryIcon,
-              MonthNav, Chip, BudgetBar, mises à jour
-constants/    devises, couleurs et icônes de catégories, palettes clair/sombre
-db/           connexion, migrations (PRAGMA user_version), transactions,
-              catégories, récurrences, réglages (devise), sauvegarde
-utils/        validation, formatage, devise en cours, dates, mois, pavé
-              numérique, récurrences, sauvegarde, CSV, fichiers partagés,
-              regroupement par jour, recherche, budgets, mises à jour
-__tests__/    tests unitaires + migrations, devise, récurrences et
-              restauration sur SQLite réel (node:sqlite)
+L'export utilise UTF-8 avec BOM, un séparateur `;`, la virgule décimale et des
+dépenses négatives pour permettre les sommes dans un tableur.
+
+Les catégories et notes ressemblant à des formules sont préfixées par une
+tabulation dans une cellule entre guillemets ; les montants restent numériques.
+Ce préfixe fait partie du fichier : un traitement automatique doit en tenir
+compte. Le comportement peut varier selon le tableur et après réenregistrement ;
+voir les [limites des protections CSV décrites par OWASP](https://owasp.org/www-community/attacks/CSV_Injection).
+
+## Développer en local
+
+Prérequis : **Node.js 24**, npm et Git. Node 24 est utilisé en CI et pour les
+tests de données avec `node:sqlite`. Pour essayer l'application, utiliser un
+téléphone ou un émulateur avec un environnement Expo compatible avec le SDK 58.
+L'APK permet de vérifier le comportement natif des rappels et du partage.
+
+```bash
+git clone https://github.com/dev-Chris06/expense-tracker-expo.git
+cd expense-tracker-expo
+npm ci
+npm start
 ```
 
-## Développement
+`npm ci` utilise le verrouillage de `package-lock.json` et les réglages de
+`.npmrc`, notamment la résolution des dépendances optionnelles d'Expo Router.
+Les builds Android distribués sont compilés par GitHub Actions.
+
+### Vérifications
+
+```bash
+npm run lint
+npm run typecheck
+npm test -- --ci
+npm audit --audit-level=moderate
+npx expo install --check
+npx expo-doctor
+```
+
+Résultats vérifiés le **2 décembre 2026** dans la
+[CI de maintenance des dépendances](https://github.com/dev-Chris06/expense-tracker-expo/actions/runs/46932792091) :
+**152 tests réussis dans 11 suites**, typage et lint valides, aucune alerte
+connue remontée par `npm audit` sur ce passage. Les tests couvrent notamment
+les montants, devises, budgets, récurrences, rappels, sauvegardes et exports CSV.
+Les migrations et les opérations de restauration sont aussi exercées sur une
+vraie base SQLite en mémoire.
 
 Les remplacements ciblés (`overrides`) de `glob` et `minimatch` dans
 `package.json` imposent des versions corrigées aux dépendances indirectes
-concernées. Les anciennes branches d'API non visées par ces alertes sont
-conservées. Les tests de CI et la construction des APK exécutent
-`npm audit --audit-level=moderate` pour signaler de nouvelles vulnérabilités.
+concernées. La CI et la construction des APK bloquent sur les alertes de
+niveau modéré ou supérieur. Toute modification de ces remplacements doit
+être accompagnée des vérifications ci-dessus.
 
-```bash
-npm install
-npm start          # serveur de dev (Expo Go doit être en SDK 58)
-npm run lint
-npm run typecheck
-npm test
-```
+Le workflow manuel [Smoke test (emulator)](.github/workflows/smoke-test.yml)
+vérifie le démarrage sur plusieurs émulateurs Android 7 à 16 et conserve des
+journaux et captures. Les essais des parcours et du rendu sur téléphone
+complètent ces vérifications.
 
-## Devises
+## Architecture et maintenance
 
-`constants/currencyData.ts` est généré (ne pas l'éditer à la main) à partir
-du paquet `country-to-currency` (pays → devise) et des données Unicode CLDR
-de Node.js (noms français, symboles, décimales) :
+| Dossier | Rôle |
+|---|---|
+| `app/` | Écrans et navigation par fichiers avec Expo Router. |
+| `components/` | Saisie rapide, barre d'onglets, catégories et éléments d'affichage partagés. |
+| `constants/` | Palettes, icônes et données de devises. |
+| `db/` | Connexion SQLite, migrations, opérations, catégories, récurrences, réglages et sauvegardes. |
+| `utils/` | Validation, dates, formatage, budgets, rappels, sauvegarde, CSV et mises à jour. |
+| `__tests__/` | Tests Jest, dont les tests de données avec `node:sqlite`. |
+
+Pile principale : **Expo SDK 58, React Native 0.88, Expo Router et TypeScript
+strict**. Le stockage repose sur `expo-sqlite` ; les fichiers, le partage, la
+sélection de documents, les notifications et la localisation utilisent les
+modules Expo correspondants. Les versions exactes sont dans [package.json](package.json)
+et [package-lock.json](package-lock.json).
+
+### Migrations
+
+Le schéma est versionné par `PRAGMA user_version`. Ajouter une migration à la
+fin de `MIGRATIONS` dans [db/schema.ts](db/schema.ts), sans modifier une migration
+déjà publiée. Chaque migration et sa mise à jour de version sont transactionnelles.
+
+### Données de devises
+
+[constants/currencyData.ts](constants/currencyData.ts) est généré à partir de
+`country-to-currency`, des données Unicode CLDR intégrées à Node et des fuseaux IANA.
+Les symboles et certains noms usuels sont définis dans
+[scripts/generate-currencies.mjs](scripts/generate-currencies.mjs).
 
 ```bash
 node scripts/generate-currencies.mjs
 ```
 
-Les symboles courts habituels (F pour le franc CFA, DH, DA…) sont fixés dans
-le script. Il lit aussi `/usr/share/zoneinfo/zone.tab` (fuseau → pays) : le
-pays du téléphone est deviné par son fuseau horaire, réglé par le réseau,
-car la langue est souvent « français (France) » en Afrique francophone.
+Le script lit `/usr/share/zoneinfo/zone.tab` par défaut. Si ce fichier se trouve
+ailleurs, définir la variable `ZONE_TAB` avec son chemin. Sur le téléphone,
+la proposition initiale de devise utilise d'abord le fuseau horaire, puis les
+informations de région et de devise disponibles dans la localisation.
 
-## Base de données
+Les sources graphiques de l'icône sont dans [assets/icon/](assets/icon/).
 
-Le schéma est versionné par `PRAGMA user_version`. Pour le faire évoluer,
-**ajouter** une migration à la fin de `MIGRATIONS` dans `db/schema.ts` —
-ne jamais modifier une migration déjà publiée. Les catégories vivent en
-base (table `categories`) et se gèrent depuis l'app.
+## Publier une version avec son APK
 
-## Versions
+Chaque release de version contient l'APK, `SHA256SUMS.txt`, `version.json` et
+ses notes tirées du [CHANGELOG](CHANGELOG.md). Le fichier `version.json` sert
+à la détection des mises à jour dans l'application.
 
-Toutes les versions sont sur la page **Releases** du dépôt, chacune avec son
-APK et sa description. Avant de pousser un tag `vX.Y.Z`, ajouter sa section
-`## X.Y.Z — JJ/MM/AAAA` en haut de `CHANGELOG.md` : le workflow la reprend
-comme description de la release.
+Pour préparer une version, par exemple `1.8.0` :
 
-## Tester sur le téléphone (APK)
-
-Comme pour Loady, l'APK est construit par GitHub Actions et signé avec la
-clé debug partagée (secret `DEBUG_KEYSTORE_BASE64`), ce qui permet
-d'installer chaque nouvelle version par-dessus la précédente.
-
-**Première installation** : ouvrir
-<https://github.com/dev-Chris06/expense-tracker-expo/releases/latest> sur le
-téléphone et télécharger `depenses-expo-<version>.apk`. Ensuite, l'app signale
-elle-même les nouvelles versions.
-
-**Publier une version** :
-
-1. Mettre à jour `expo.version` **et** incrémenter `expo.android.versionCode`
-   dans `app.json` (et garder `version` de `package.json` identique).
-2. Commiter, puis pousser un tag correspondant : `git tag v1.3.3 && git push origin v1.3.3`.
-3. Le workflow **Build Android APK** publie l'APK et un `version.json` dans les
-   Releases. C'est ce fichier que l'app lit pour détecter la mise à jour.
-
-Le workflow peut aussi être lancé à la main (onglet Actions → *Run workflow*) :
-l'APK est alors dans un artefact (zip), sans release ni mise à jour proposée.
-
-Si la construction échoue sur « Could not find … » (téléchargement Gradle /
-Maven), c'est en général passager : relancer le job (`gh run rerun <id> --failed`).
-
-**Installer directement par USB** (téléphone branché, débogage USB activé) :
+1. Exécuter `npm version 1.8.0 --no-git-tag-version` pour synchroniser
+   `package.json` et `package-lock.json`.
+2. Mettre `expo.version` à `1.8.0` dans [app.json](app.json) et augmenter
+   `expo.android.versionCode` par rapport à la version précédente.
+3. Ajouter la section `## 1.8.0 — JJ/MM/AAAA` dans le changelog et exécuter
+   les vérifications, puis les essais sur téléphone ou émulateur.
+4. Commiter et pousser les changements sur `main`, puis publier le tag correspondant :
 
 ```bash
-gh release download v1.3.3 -p 'depenses-expo-*.apk'
-adb install -r depenses-expo-1.3.3.apk   # -r : mise à jour, données conservées
+git tag v1.8.0
+git push origin v1.8.0
 ```
 
-Le nom du fichier APK (`depenses-expo-…`) est volontairement conservé :
-`utils/updates.ts` construit le lien de téléchargement avec ce nom.
+| Déclenchement | Résultat |
+|---|---|
+| Push sur `main` ou PR vers `main` | Audit des dépendances, lint, typage et tests. |
+| Push d'un tag `v*` | Tests, audit, compilation Android, contrôle de signature et publication dans Releases. |
+| Lancement manuel de Build Android APK | APK dans un artefact GitHub Actions, sans publication de release. |
 
-Avant de publier, lancer **Smoke test (emulator)** (onglet Actions) : l'app
-est installée et lancée sur des émulateurs Android 7 à 16 ; le journal et
-une capture d'écran sont gardés en artefact en cas de crash.
+Le [workflow Android](.github/workflows/build-apk.yml) attend le secret GitHub
+`DEBUG_KEYSTORE_BASE64`, contenant la clé de signature partagée du projet.
+Il vérifie que l'APK est signé avec cette clé avant publication. Conserver
+cette clé permet de mettre à jour les installations existantes.
 
-En release, une erreur JavaScript non rattrapée s'affiche dans une boîte de
-dialogue (`utils/crashReporter.ts`) au lieu de fermer l'app.
+Le nom `depenses-expo-<version>.apk` est utilisé par
+[utils/updates.ts](utils/updates.ts) pour construire le lien de téléchargement.
+
+## Aide et contributions
+
+Projet développé et maintenu par [Christopher AHO GLELE](https://github.com/dev-Chris06).
+
+Pour signaler un bug ou proposer une amélioration, ouvrir une
+[issue](https://github.com/dev-Chris06/expense-tracker-expo/issues) avec la version,
+le modèle du téléphone, sa version Android et les étapes de reproduction.
+Utiliser des données fictives pour les exemples et les captures.
+
+Avant de proposer une modification, exécuter les vérifications du projet et
+décrire le comportement attendu ainsi que les essais effectués.
+
+## Licence
+
+Le dépôt ne contient pas encore de fichier `LICENSE`. Le choix d'une licence
+de réutilisation reste à définir.
