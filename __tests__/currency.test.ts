@@ -185,6 +185,31 @@ describe("CSV export", () => {
     expect(csvField('a;b "c"')).toBe('"a;b ""c"""');
   });
 
+  it.each([
+    ["=1+1", '"\t=1+1"'],
+    ["+1", '"\t+1"'],
+    ["-1", '"\t-1"'],
+    ["@SUM(1)", '"\t@SUM(1)"'],
+    ["  =1+1", '"\t  =1+1"'],
+    ["\t=1+1", '"\t\t=1+1"'],
+    ["\r=1+1", '"\t\r=1+1"'],
+    ["\n=1+1", '"\t\n=1+1"'],
+    ["\uFEFF=1+1", '"\t\uFEFF=1+1"'],
+    ["＝1+1", '"\t＝1+1"'],
+    ["＋1", '"\t＋1"'],
+    ["－1", '"\t－1"'],
+    ["＠SUM(1)", '"\t＠SUM(1)"'],
+    ['=1+2";=3+4', '"\t=1+2"";=3+4"'],
+  ])("protects formula-like category names and notes: %j", (value, encoded) => {
+    const csv = buildCsv([t({ categorie: value, note: value })], XOF);
+    expect(csv).toContain(`20/11/2026;Dépense;${encoded};-1500;${encoded}\r\n`);
+  });
+
+  it("keeps separators inside a text cell and preserves numeric amounts", () => {
+    const csv = buildCsv([t({ categorie: "Courses;=1+1", note: 'Texte "normal"', montant: 1205 })], EUR);
+    expect(csv).toContain('20/11/2026;Dépense;"Courses;=1+1";-12,05;"Texte ""normal"""\r\n');
+  });
+
   it("writes a French-Excel friendly file with signed amounts", () => {
     const csv = buildCsv([t({}), t({ type: "revenu", montant: 5000, categorie: "Parents", note: "pour le mois\nmerci" })], XOF);
     expect(csv.startsWith("﻿")).toBe(true);

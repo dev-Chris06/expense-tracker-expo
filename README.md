@@ -66,6 +66,14 @@ la piste Flutter a été abandonnée.
 L'app ne lit aucun compte (Mobile Money, banque) : elle ne connaît que ce
 que l'utilisateur saisit.
 
+L'export CSV est destiné à une consultation dans un tableur. Les catégories
+et notes pouvant être interprétées comme des formules sont préfixées par
+une tabulation dans une cellule entre guillemets ; les montants restent
+numériques. Ce préfixe fait partie du fichier : un traitement automatique
+du CSV doit en tenir compte. Le comportement peut varier selon le tableur
+et après réenregistrement du fichier ; voir les
+[limites des protections CSV décrites par OWASP](https://owasp.org/www-community/attacks/CSV_Injection).
+
 ## Stack
 
 Expo SDK 58 · React Native 0.88 · expo-router · expo-sqlite · expo-file-system · expo-sharing · expo-document-picker · expo-notifications · expo-localization · @expo/vector-icons (Ionicons) · TypeScript strict · Jest

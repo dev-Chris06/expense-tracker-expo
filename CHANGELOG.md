@@ -4,6 +4,18 @@ Chaque section est reprise telle quelle comme description de la release
 GitHub correspondante (voir `.github/workflows/build-apk.yml`). Toutes les
 versions restent téléchargeables sur la page Releases du dépôt.
 
+## 1.7.1 — 02/12/2026
+
+- **Restauration des sauvegardes** : les montants, budgets et identifiants
+  dépassant la précision numérique autorisée sont refusés avant import.
+  Le budget mensuel est aussi contrôlé ; le message de refus précise que
+  les données actuelles n'ont pas été modifiées.
+- **Export CSV** : les catégories et notes ressemblant à des formules
+  reçoivent un préfixe de protection destiné aux tableurs. Les montants
+  restent numériques, y compris les dépenses négatives.
+- Les limites de ce préfixe lors de la réutilisation d'un CSV sont précisées
+  dans le README.
+
 ## 1.7.0 — 02/12/2026
 
 - **Nouvelle barre de navigation « verre discret »** : forme arrondie,
