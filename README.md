@@ -35,7 +35,7 @@ téléchargement dans le navigateur.
 | Fonction | Comportement |
 |---|---|
 | Dépenses et revenus | Ajout, modification et suppression ; pavé numérique, date et note facultative de 280 caractères. |
-| Navigation | Accueil, Opérations, Stats et Réglages ; barre arrondie légèrement translucide avec bouton ＋ intégré, thèmes clair et sombre. |
+| Navigation | Accueil, Opérations, Stats et Réglages ; capsule en verre inspirée de Loady avec bouton ＋ intégré, thèmes clair et sombre. |
 | Catégories | Création, renommage, choix d'icône et de couleur, budget facultatif et masquage sans supprimer les opérations passées. |
 | Budgets | Budget mensuel global et par catégorie, suggestions basées sur les trois derniers mois, seuils visuels à 80 % et 100 %. |
 | Recherche | Recherche dans tous les mois, sans distinction de casse ou d'accents ; filtres et tri par date ou montant. |
@@ -221,5 +221,7 @@ décrire le comportement attendu ainsi que les essais effectués.
 
 ## Licence
 
-Le dépôt ne contient pas encore de fichier `LICENSE`. Le choix d'une licence
-de réutilisation reste à définir.
+Le code de Dépenses Perso est publié sous licence [MIT](LICENSE). Les
+dépendances et ressources tierces conservent leurs propres licences.
+
+La version Android publiée est [1.7.3](https://github.com/dev-Chris06/expense-tracker-expo/releases/tag/v1.7.3) ; la capsule utilise le flou sur Android 12 et plus récent et un fond translucide sur les versions antérieures.
