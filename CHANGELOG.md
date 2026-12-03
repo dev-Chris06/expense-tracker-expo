@@ -4,6 +4,15 @@ Chaque section est reprise telle quelle comme description de la release
 GitHub correspondante (voir `.github/workflows/build-apk.yml`). Toutes les
 versions restent téléchargeables sur la page Releases du dépôt.
 
+## 1.7.2 — 03/12/2026
+
+- **Dépendances** : intégration dans l'APK des mises à jour de sécurité des
+  dépendances indirectes, dont `glob` et `minimatch`, déjà présentes sur `main`.
+- **Construction** : un audit des dépendances bloque désormais la compilation
+  en cas d'alerte connue de niveau modéré ou supérieur.
+- Cette version conserve les fonctionnalités de la version 1.7.1. Elle peut
+  être installée par-dessus celle-ci en conservant les données locales.
+
 ## 1.7.1 — 02/12/2026
 
 - **Restauration des sauvegardes** : les montants, budgets et identifiants
