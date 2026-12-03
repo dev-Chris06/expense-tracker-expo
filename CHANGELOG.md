@@ -4,6 +4,19 @@ Chaque section est reprise telle quelle comme description de la release
 GitHub correspondante (voir `.github/workflows/build-apk.yml`). Toutes les
 versions restent téléchargeables sur la page Releases du dépôt.
 
+## 1.7.3 — 03/12/2026
+
+- **Navigation inspirée de Loady** : capsule flottante de 60 dp, sélection
+  arrondie et couleurs adaptées aux thèmes clair et sombre.
+- **Effet verre** : le contenu défile derrière la barre avec un flou sur
+  Android 12 et plus récent. Les versions plus anciennes gardent un fond
+  translucide pour limiter le coût graphique.
+- Les quatre onglets et le bouton **＋** central sont conservés.
+- Les marges des listes suivent la hauteur de la barre et la zone de
+  navigation du téléphone pour garder les dernières opérations accessibles.
+- Mise à jour installable par-dessus la version précédente, avec conservation
+  des données locales.
+
 ## 1.7.2 — 03/12/2026
 
 - **Dépendances** : intégration dans l'APK des mises à jour de sécurité des
