@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from "expo-router/js-tabs";
 /**
  * Réglages : thème, accès au budget et aux catégories, version et mise à jour.
  */
@@ -75,6 +76,7 @@ function LinkRow({ title, hint, onPress, icon, busy }: LinkRowProps) {
 }
 
 export default function SettingsScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const router = useRouter();
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
@@ -126,7 +128,7 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={styles.page} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarHeight }]} keyboardShouldPersistTaps="handled">
         <Text style={styles.title} accessibilityRole="header">
           Réglages
         </Text>

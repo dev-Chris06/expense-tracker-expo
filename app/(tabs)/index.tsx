@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from "expo-router/js-tabs";
 /**
  * Accueil : solde du mois, budgets et dernières opérations.
  * L'ajout se fait avec le ＋ de la barre d'onglets.
@@ -34,6 +35,7 @@ const EMPTY_SUMMARY: MonthSummary = { depenses: 0, revenus: 0, solde: 0, count: 
 const RECENT_COUNT = 5;
 
 export default function HomeScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const router = useRouter();
   const colors = useColors();
   // Redessine les montants quand la devise change.
@@ -87,7 +89,7 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.page} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarHeight }]}>
         <View>
           {/* Ce qui a déjà été noté aujourd'hui : utile avant le point du soir. */}
           <Text style={styles.kicker}>

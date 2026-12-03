@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from "expo-router/js-tabs";
 /**
  * Opérations d'un mois, groupées par jour avec le total de chaque jour.
  * Recherche (dans tous les mois), filtres dépenses / revenus / catégorie,
@@ -26,6 +27,7 @@ import { syncRemindersQuietly } from "@/utils/reminders";
 import { useCurrency } from "@/utils/currency";
 
 export default function ListScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const router = useRouter();
   const colors = useColors();
   // Redessine les montants quand la devise change.
@@ -176,7 +178,7 @@ export default function ListScreen() {
         sections={sections}
         keyExtractor={(t) => String(t.id)}
         ListHeaderComponent={header}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarHeight }]}
         keyboardShouldPersistTaps="handled"
         stickySectionHeadersEnabled={false}
         renderSectionHeader={({ section }) =>

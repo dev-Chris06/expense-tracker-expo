@@ -5,10 +5,11 @@
  * les onglets (route /add de la pile racine).
  */
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { type BottomTabBarProps } from "expo-router/js-tabs";
+import { BlurView } from "expo-blur";
+import { BottomTabBarHeightCallbackContext, type BottomTabBarProps } from "expo-router/js-tabs";
 import { useRouter } from "expo-router";
-import { useMemo } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { type ComponentRef, type RefObject, useContext, useMemo } from "react";
+import { Pressable, StyleSheet, Text, useColorScheme, View } from "react-native";
 
 import { type Palette, useColors } from "@/constants/theme";
 
@@ -21,9 +22,13 @@ const TABS: Record<string, { label: string; icon: IconName; iconActive: IconName
   settings: { label: "Réglages", icon: "options-outline", iconActive: "options" },
 };
 
-export default function TabBar({ state, emitter, navigateToTab, insets }: BottomTabBarProps) {
+type Props = BottomTabBarProps & { blurTarget: RefObject<ComponentRef<typeof View> | null> };
+
+export default function TabBar({ state, emitter, navigateToTab, insets, blurTarget }: Props) {
   const router = useRouter();
   const colors = useColors();
+  const dark = useColorScheme() === "dark";
+  const setBarHeight = useContext(BottomTabBarHeightCallbackContext);
   const styles = useMemo(() => createStyles(colors), [colors]);
 
   const tab = (index: number) => {
@@ -45,7 +50,7 @@ export default function TabBar({ state, emitter, navigateToTab, insets }: Bottom
         accessibilityState={{ selected: focused }}
         accessibilityLabel={config.label}
       >
-        <Ionicons name={focused ? config.iconActive : config.icon} size={23} color={color} />
+        <Ionicons name={focused ? config.iconActive : config.icon} size={21} color={color} />
         {/* Texte agrandi limité ici (comme les apps Android) : sinon « Opérations » se coupe en deux. */}
         <Text
           style={[styles.label, { color }, focused && styles.labelActive]}
@@ -60,20 +65,34 @@ export default function TabBar({ state, emitter, navigateToTab, insets }: Bottom
   };
 
   return (
-    <View style={[styles.container, { paddingBottom: Math.max(insets.bottom, 8) }]}>
-      <View style={styles.bar} accessibilityRole="tablist">
-        {tab(0)}
-        {tab(1)}
-        <Pressable
-          onPress={() => router.push("/add")}
-          style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
-          accessibilityRole="button"
-          accessibilityLabel="Ajouter une opération"
+    <View
+      pointerEvents="box-none"
+      onLayout={(event) => setBarHeight?.(event.nativeEvent.layout.height)}
+      style={[styles.container, { paddingBottom: Math.max(insets.bottom, 12) }]}
+    >
+      <View style={styles.bar}>
+        <BlurView
+          key={state.routes[state.index].key}
+          blurTarget={blurTarget}
+          blurMethod="dimezisBlurViewSdk31Plus"
+          intensity={50}
+          tint={dark ? "dark" : "light"}
+          style={styles.glass}
+          accessibilityRole="tablist"
         >
-          <Ionicons name="add" size={28} color={colors.onPrimary} />
-        </Pressable>
-        {tab(2)}
-        {tab(3)}
+          {tab(0)}
+          {tab(1)}
+          <Pressable
+            onPress={() => router.push("/add")}
+            style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel="Ajouter une opération"
+          >
+            <Ionicons name="add" size={26} color={colors.onPrimary} />
+          </Pressable>
+          {tab(2)}
+          {tab(3)}
+        </BlurView>
       </View>
     </View>
   );
@@ -82,47 +101,55 @@ export default function TabBar({ state, emitter, navigateToTab, insets }: Bottom
 const createStyles = (palette: Palette) =>
   StyleSheet.create({
     container: {
-      backgroundColor: palette.background,
+      position: "absolute",
+      bottom: 0,
+      left: 0,
+      right: 0,
       paddingHorizontal: 12,
       paddingTop: 8,
     },
     bar: {
-      flexDirection: "row",
-      alignItems: "center",
       alignSelf: "center",
       width: "100%",
-      maxWidth: 520,
-      padding: 6,
-      borderRadius: 25,
-      backgroundColor: palette.navigationSurface,
-      borderWidth: 1,
-      borderColor: palette.navigationBorder,
-      borderTopColor: palette.navigationHighlight,
+      maxWidth: 480,
+      borderRadius: 30,
       elevation: 5,
       shadowColor: palette.navigationShadow,
       shadowOpacity: 0.14,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
     },
+    glass: {
+      flexDirection: "row",
+      alignItems: "center",
+      minHeight: 60,
+      padding: 4,
+      borderRadius: 30,
+      overflow: "hidden",
+      backgroundColor: palette.navigationSurface,
+      borderWidth: 1,
+      borderColor: palette.navigationBorder,
+      borderTopColor: palette.navigationHighlight,
+    },
     tab: {
       flex: 1,
       minWidth: 0,
-      minHeight: 54,
+      minHeight: 50,
       alignItems: "center",
       justifyContent: "center",
-      gap: 4,
-      borderRadius: 17,
+      gap: 2,
+      borderRadius: 25,
       paddingHorizontal: 2,
       paddingVertical: 5,
     },
     tabActive: { backgroundColor: palette.navigationSelected },
-    label: { fontSize: 11, fontWeight: "600", maxWidth: "100%" },
-    labelActive: { fontWeight: "700" },
+    label: { fontSize: 11, fontWeight: "500", maxWidth: "100%" },
+    labelActive: { fontWeight: "600" },
     addButton: {
-      width: 48,
-      height: 48,
-      marginHorizontal: 6,
-      borderRadius: 17,
+      width: 44,
+      height: 44,
+      marginHorizontal: 4,
+      borderRadius: 22,
       backgroundColor: palette.primary,
       alignItems: "center",
       justifyContent: "center",

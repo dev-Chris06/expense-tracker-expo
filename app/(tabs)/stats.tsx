@@ -1,3 +1,4 @@
+import { useBottomTabBarHeight } from "expo-router/js-tabs";
 /**
  * Statistiques d'un mois (navigable avec ‹ ›) : dépenses, revenus et solde,
  * répartition des dépenses par catégorie, comparaison des 6 derniers mois
@@ -37,6 +38,7 @@ const CHART_MONTHS = 6;
 const CHART_HEIGHT = 120;
 
 export default function StatsScreen() {
+  const tabBarHeight = useBottomTabBarHeight();
   const colors = useColors();
   // Redessine les montants quand la devise change.
   useCurrency();
@@ -91,7 +93,7 @@ export default function StatsScreen() {
 
   return (
     <SafeAreaView style={styles.page} edges={["top"]}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 32 + tabBarHeight }]}>
         <Text style={styles.title} accessibilityRole="header">
           Statistiques
         </Text>
